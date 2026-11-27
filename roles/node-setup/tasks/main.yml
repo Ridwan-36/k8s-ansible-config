@@ -1,0 +1,30 @@
+- name: Install base packages
+  ansible.builtin.package:
+    name: "{{ node_setup_packages }}"
+    state: present
+
+- name: Install containerd
+  ansible.builtin.package:
+    name: containerd
+    state: present
+
+- name: Enable containerd
+  ansible.builtin.service:
+    name: containerd
+    enabled: true
+    state: started
+
+- name: Apply safe kernel network settings
+  ansible.posix.sysctl:
+    name: "{{ item.key }}"
+    value: "{{ item.value }}"
+    state: present
+    reload: true
+  loop: "{{ node_setup_sysctl | dict2items }}"
+
+- name: Enable time synchronization
+  ansible.builtin.service:
+    name: chronyd
+    enabled: true
+    state: started
+  failed_when: false

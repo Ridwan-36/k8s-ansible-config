@@ -1,0 +1,15 @@
+- name: Ensure Alertmanager configuration directory exists
+  ansible.builtin.file:
+    path: "{{ alertmanager_config_path | dirname }}"
+    state: directory
+    mode: "0755"
+
+- name: Deploy Alertmanager configuration
+  ansible.builtin.template:
+    src: alertmanager.yml.j2
+    dest: "{{ alertmanager_config_path }}"
+    owner: root
+    group: root
+    mode: "0600"
+    validate: "amtool check-config %s"
+  notify: Reload Alertmanager

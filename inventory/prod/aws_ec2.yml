@@ -1,0 +1,13 @@
+plugin: amazon.aws.aws_ec2
+regions:
+  - ap-south-1
+filters:
+  instance-state-name: running
+  "tag:Project": k8s-gitops-platform
+keyed_groups:
+  - key: tags.Environment
+    prefix: env
+hostnames:
+  - private-ip-address
+compose:
+  ansible_host: private_ip_address

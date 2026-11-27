@@ -1,0 +1,4 @@
+- name: Reload Alertmanager
+  ansible.builtin.service:
+    name: alertmanager
+    state: reloaded

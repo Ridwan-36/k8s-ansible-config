@@ -1,0 +1,3 @@
+alertmanager_config_path: /etc/alertmanager/alertmanager.yml
+alertmanager_slack_webhook_url: ""
+alertmanager_slack_channel: "#platform-alerts"

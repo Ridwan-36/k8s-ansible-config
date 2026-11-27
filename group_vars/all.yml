@@ -1,0 +1,6 @@
+project_name: k8s-gitops-platform
+node_exporter_version: "1.9.1"
+node_exporter_port: 9100
+prometheus_config_path: /etc/prometheus/prometheus.yml
+alertmanager_config_path: /etc/alertmanager/alertmanager.yml
+prometheus_scrape_interval: 15s

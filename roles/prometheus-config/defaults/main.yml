@@ -1,0 +1,8 @@
+prometheus_config_path: /etc/prometheus/prometheus.yml
+prometheus_scrape_interval: 15s
+prometheus_node_targets:
+  - "localhost:9100"
+prometheus_service_targets:
+  - "service-one.staging.svc.cluster.local:80"
+  - "service-two.staging.svc.cluster.local:80"
+  - "service-three.staging.svc.cluster.local:80"
