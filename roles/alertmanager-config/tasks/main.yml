@@ -11,5 +11,3 @@
     owner: root
     group: root
     mode: "0600"
-    validate: "amtool check-config %s"
-  notify: Reload Alertmanager
